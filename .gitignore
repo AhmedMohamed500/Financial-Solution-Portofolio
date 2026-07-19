@@ -22,6 +22,8 @@
 .npm-cache/
 dev-output.log
 dev-error.log
+live-server.log
+*.tsbuildinfo
 .DS_Store
 *.pem
 

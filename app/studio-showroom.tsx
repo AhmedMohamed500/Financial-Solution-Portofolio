@@ -44,11 +44,22 @@ export function StudioShowroom() {
 
   const currentIndustry = industries[industry];
   const currentProject = projects[project];
+  const projectImages: Record<string, string> = {
+    atlas: "/atlas-control-center.png",
+    harvest: "/erp-operations-dashboard.png",
+    "excel-revenue": "/excel-vba-financial-systems.png",
+    "excel-expenses": "/excel-vba-expense-dashboard.png",
+    "excel-restaurant": "/excel-vba-restaurant-dashboard.png",
+  };
+  const projectImage = projectImages[currentProject.id] ?? "/hero-finance-dashboard.png";
 
   return (
     <NextIntlClientProvider locale={locale} messages={{}}>
       <main ref={rootRef} onMouseMove={moveGlow} className={light ? "site light" : "site"} dir={locale === "ar" ? "rtl" : "ltr"}>
         <div className="cursor-glow" />
+        <div className="scroll-progress" aria-hidden="true"><i/></div>
+        <div className="experience-rail" aria-hidden="true"><span>LIVE EXPERIENCE</span><i/><b>FSS / 26</b></div>
+        <div className="ambient-signals" aria-hidden="true"><i/><i/><i/></div>
         <nav className="nav-shell" aria-label="Main navigation">
           <a className="brand" href="#top" aria-label="Financial Solutions Studio home"><span className="brand-mark"><BarChart3 size={19}/></span><span>Financial<br/>Solutions <b>Studio</b></span></a>
           <div className={menuOpen ? "nav-links open" : "nav-links"}>
@@ -78,21 +89,8 @@ export function StudioShowroom() {
           <motion.div className="hero-product" initial={{ opacity: 0, scale: .94, x: 30 }} animate={{ opacity: 1, scale: 1, x: 0 }} transition={{ duration: 1, delay: .15 }}>
             <div className="product-orbit orbit-one"><Sparkles size={18}/></div>
             <div className="product-orbit orbit-two"><Zap size={18}/></div>
-            <div className="dashboard-frame">
-              <div className="window-bar"><span/><span/><span/><b>Executive command center</b><small>Live</small></div>
-              <div className="dashboard-layout">
-                <aside><div className="mini-logo"><BarChart3 size={17}/></div>{["Overview", "Finance", "Revenue", "Inventory", "Forecast"].map((item, i) => <div className={i === 0 ? "side-item active" : "side-item"} key={item}><span/>{item}</div>)}</aside>
-                <div className="dashboard-content">
-                  <div className="dash-heading"><div><small>Good morning, Sarah</small><h3>Company overview</h3></div><div className="period">Last 30 days <ChevronDown size={13}/></div></div>
-                  <div className="metric-row">
-                    <div className="metric-card"><span>Net revenue</span><strong>$2.48M</strong><small className="positive">↑ 14.8%</small></div>
-                    <div className="metric-card"><span>Gross margin</span><strong>42.6%</strong><small className="positive">↑ 3.2%</small></div>
-                    <div className="metric-card"><span>Operating cost</span><strong>$614K</strong><small>− 2.1%</small></div>
-                  </div>
-                  <div className="chart-card"><div className="chart-head"><div><span>Cash performance</span><strong>$18.4M</strong></div><div className="legend"><i/>Revenue <i/>Cost</div></div><div className="hero-chart">{[35,46,41,58,53,70,66,79,73,88,81,94].map((h,i)=><span key={i} style={{height:`${h}%`}}><i/></span>)}</div></div>
-                  <div className="dash-bottom"><div><span>Automation health</span><strong>99.98%</strong><div className="progress"><i/></div></div><div className="activity"><span className="activity-icon"><Check size={12}/></span><p><b>Monthly close completed</b><small>47 workflows · just now</small></p></div></div>
-                </div>
-              </div>
+            <div className="dashboard-frame professional-shot">
+              <img src="/hero-finance-dashboard.png" alt="Professional executive finance dashboard with revenue, cash flow and automation analytics" />
             </div>
             <motion.div className="float-card float-revenue" animate={{ y: [0, -9, 0] }} transition={{ repeat: Infinity, duration: 4 }}><span>AI forecast</span><b>+$286K</b><small>opportunity detected</small></motion.div>
             <motion.div className="float-card float-alert" animate={{ y: [0, 8, 0] }} transition={{ repeat: Infinity, duration: 5 }}><div className="alert-icon"><Check size={14}/></div><p><b>Reconciliation done</b><small>1,248 records matched</small></p></motion.div>
@@ -101,6 +99,27 @@ export function StudioShowroom() {
         </section>
 
         <section className="trust-strip" aria-label="Technology partners"><p>{locale === "en" ? "ENGINEERED WITH THE WORLD'S BEST" : "مصمم بأفضل تقنيات العالم"}</p><div className="ticker"><div>{[...technologies, ...technologies].map((tech, i) => <span key={`${tech}-${i}`}>{tech}</span>)}</div></div></section>
+
+        <section className="system-map-section">
+          <div className="section system-map-inner">
+            <motion.div className="system-map-copy" initial={{opacity:0,x:locale === "ar" ? 35 : -35}} whileInView={{opacity:1,x:0}} viewport={{once:true,amount:.35}} transition={{duration:.75,ease:[.22,1,.36,1]}}>
+              <span className="eyebrow"><span className="live-dot"/>{locale === "en" ? "ONE CONNECTED OPERATING LAYER" : "منظومة تشغيل مترابطة"}</span>
+              <h2>{locale === "en" ? <>Every signal.<br/><em>One clear decision.</em></> : <>كل إشارة.<br/><em>تصنع قرارًا واضحًا.</em></>}</h2>
+              <p>{locale === "en" ? "Finance, inventory, reporting and automation move together—not as disconnected tools." : "المالية والمخزون والتقارير والأتمتة تتحرك معًا، وليست أدوات منفصلة."}</p>
+              <div className="system-map-metrics"><span><b>4×</b>{locale === "en" ? "connected layers" : "طبقات مترابطة"}</span><span><b>24/7</b>{locale === "en" ? "live visibility" : "رؤية مستمرة"}</span><span><b>1</b>{locale === "en" ? "source of truth" : "مصدر موحد"}</span></div>
+            </motion.div>
+            <motion.div className="system-map" initial={{opacity:0,scale:.9}} whileInView={{opacity:1,scale:1}} viewport={{once:true,amount:.3}} transition={{duration:.9,ease:[.22,1,.36,1]}} aria-label={locale === "en" ? "Connected business system map" : "خريطة نظام أعمال مترابط"}>
+              <div className="map-orbit orbit-a"/><div className="map-orbit orbit-b"/>
+              <span className="map-link link-a"/><span className="map-link link-b"/><span className="map-link link-c"/><span className="map-link link-d"/>
+              <div className="map-core"><span>FSS</span><b>{locale === "en" ? "Command" : "القيادة"}</b><i/></div>
+              <div className="map-node node-finance"><Landmark size={21}/><b>{locale === "en" ? "Finance" : "المالية"}</b><small>+18.4%</small></div>
+              <div className="map-node node-inventory"><Boxes size={21}/><b>{locale === "en" ? "Inventory" : "المخزون"}</b><small>98.2%</small></div>
+              <div className="map-node node-reports"><ChartNoAxesCombined size={21}/><b>{locale === "en" ? "Reports" : "التقارير"}</b><small>LIVE</small></div>
+              <div className="map-node node-automation"><Workflow size={21}/><b>{locale === "en" ? "Automation" : "الأتمتة"}</b><small>24/7</small></div>
+              <div className="map-pulse p-one"/><div className="map-pulse p-two"/><div className="map-pulse p-three"/>
+            </motion.div>
+          </div>
+        </section>
 
         <section className="section industries-section" id="industries">
           <SectionIntro number="01" kicker={locale === "en" ? "INDUSTRY INTELLIGENCE" : "ذكاء القطاعات"} title={locale === "en" ? <>Built for the realities<br/>of <em>your industry.</em></> : <>مصمم لواقع<br/><em>قطاعك.</em></>} text={locale === "en" ? "We bring deep financial thinking and purpose-built product design to industries where operational detail matters." : "نجمع بين الفكر المالي العميق وتصميم المنتجات المتخصص للقطاعات التي تصنع فيها التفاصيل فرقاً."}/>
@@ -120,14 +139,31 @@ export function StudioShowroom() {
             <div className="project-selector">{projects.map((item, i)=><button key={item.id} className={project === i ? "active" : ""} onClick={()=>setProject(i)}><span>0{i+1}</span>{t(item.title)}</button>)}</div>
             <AnimatePresence mode="wait"><motion.div key={currentProject.id} className="project-stage" initial={{opacity:0,scale:.98}} animate={{opacity:1,scale:1}} exit={{opacity:0,scale:.98}}>
               <div className="project-copy"><span className="eyebrow">{currentProject.eyebrow}</span><h3>{t(currentProject.title)}</h3><p>{t(currentProject.desc)}</p><div className="project-facts"><div><small>{locale === "en" ? "DELIVERY" : "التنفيذ"}</small><b>{t(currentProject.duration)}</b></div><div><small>{locale === "en" ? "TECHNOLOGY" : "التقنية"}</small><b>{currentProject.stack.join(" · ")}</b></div></div><a href="#contact" className="primary-button">{locale === "en" ? "View case study" : "عرض دراسة الحالة"}<Arrow size={17}/></a></div>
-              <div className="device-wrap" style={{"--project-accent":currentProject.accent} as React.CSSProperties}><div className="laptop"><div className="laptop-top"><span/><b>{t(currentProject.title)}</b><div/></div><div className="project-dashboard"><div className="project-sidebar"><i/><i/><i/><i/></div><div className="project-main"><div className="project-top"><span>{currentProject.metricLabel}</span><small>LIVE DATA</small></div><strong>{currentProject.metric}</strong><b>{currentProject.delta}</b><div className="project-bars">{currentProject.bars.map((h,i)=><i key={i} style={{height:`${h}%`}}/>)}</div><div className="project-grid"><span/><span/><span/></div></div></div></div><div className="laptop-base"/></div>
+              <div className="device-wrap project-visual-shell" style={{"--project-accent":currentProject.accent} as React.CSSProperties}><div className={`project-visual-card ${currentProject.id === "atlas" ? "atlas-visual-card" : ""}`}><div className="project-visual-label"><i/><span>{currentProject.eyebrow}</span></div><div className={`project-dashboard professional-project ${currentProject.id === "atlas" ? "atlas-project" : ""}`}>{currentProject.id === "atlas" ? <div className="atlas-collage"><img className="atlas-raw-shot atlas-dashboard-shot" src={projectImage} alt={`${t(currentProject.title)} dashboard`} /><img className="atlas-raw-shot atlas-login-shot" src="/inventory-system-login.png" alt={locale === "ar" ? "واجهة تسجيل الدخول لنظام إدارة المخزون" : "Inventory management system login"}/></div> : <img src={projectImage} alt={`${t(currentProject.title)} enterprise dashboard`} />}</div></div></div>
             </motion.div></AnimatePresence>
             <div className="project-controls"><button onClick={()=>setProject((project-1+projects.length)%projects.length)} aria-label="Previous project"><ArrowLeft/></button><span>{String(project+1).padStart(2,"0")} <i/> {String(projects.length).padStart(2,"0")}</span><button onClick={()=>setProject((project+1)%projects.length)} aria-label="Next project"><ArrowRight/></button></div>
           </div>
         </section>
 
+        <section className="excel-vba-section" id="excel-vba">
+          <div className="section excel-vba-inner">
+            <SectionIntro number="03" kicker={locale === "en" ? "PROGRAMMED EXCEL SOLUTIONS" : "حلول EXCEL المبرمجة"} title={locale === "en" ? <>Excel sheets built<br/><em>like real systems.</em></> : <>شيتات Excel تعمل<br/><em>كأنظمة متكاملة.</em></>} text={locale === "en" ? "Financial and accounting workbooks powered by VBA automation, smart controls and decision-ready dashboards." : "شيتات مالية ومحاسبية مدعومة بأتمتة VBA وواجهات تحكم ذكية وتقارير جاهزة لاتخاذ القرار."}/>
+            <div className="excel-vba-feature">
+              <img src="/excel-vba-financial-systems.png" alt={locale === "ar" ? "أنظمة مالية ومحاسبية احترافية باستخدام Excel VBA" : "Professional financial and accounting systems built with Excel VBA"}/>
+              <div className="excel-vba-stamp"><b>Excel VBA</b><span>{locale === "en" ? "Automated · Accurate · Secure" : "أتمتة · دقة · حماية"}</span></div>
+            </div>
+            <div className="excel-vba-gallery">
+              {[
+                {image:"/excel-vba-financial-systems.png", title:locale === "en" ? "Financial Command Center" : "مركز القيادة المالية", text:locale === "en" ? "Revenue, expenses and profitability in one automated workbook." : "الإيرادات والمصروفات والربحية داخل ملف مؤتمت واحد."},
+                {image:"/excel-vba-expense-dashboard.png", title:locale === "en" ? "Expense Control System" : "نظام مراقبة المصروفات", text:locale === "en" ? "Budget controls, variance alerts and instant management reports." : "رقابة الميزانية وتنبيهات الانحراف وتقارير الإدارة الفورية."},
+                {image:"/excel-vba-restaurant-dashboard.png", title:locale === "en" ? "Restaurant Finance System" : "النظام المالي للمطاعم", text:locale === "en" ? "Daily sales, food cost, branches and inventory waste." : "المبيعات اليومية وتكلفة الطعام والفروع وهدر المخزون."},
+              ].map((item)=><article className="excel-vba-card" key={item.image}><div className="excel-vba-card-image"><img src={item.image} alt={item.title}/><span>VBA</span></div><h3>{item.title}</h3><p>{item.text}</p><div><span><Check size={13}/>{locale === "en" ? "Automated" : "مؤتمت"}</span><span><Check size={13}/>{locale === "en" ? "Custom built" : "مصمم حسب الطلب"}</span></div></article>)}
+            </div>
+          </div>
+        </section>
+
         <section className="section compare-section" id="impact">
-          <SectionIntro number="03" kicker={locale === "en" ? "THE TRANSFORMATION" : "التحول"} title={locale === "en" ? <>From operational noise<br/>to <em>command.</em></> : <>من ضوضاء التشغيل<br/>إلى <em>التحكم.</em></>} text={locale === "en" ? "Move the divider to experience the difference between disconnected work and an intelligent operating system." : "حرّك الفاصل لترى الفرق بين العمل المشتت ونظام تشغيل ذكي."}/>
+          <SectionIntro number="04" kicker={locale === "en" ? "THE TRANSFORMATION" : "التحول"} title={locale === "en" ? <>From operational noise<br/>to <em>command.</em></> : <>من ضوضاء التشغيل<br/>إلى <em>التحكم.</em></>} text={locale === "en" ? "Move the divider to experience the difference between disconnected work and an intelligent operating system." : "حرّك الفاصل لترى الفرق بين العمل المشتت ونظام تشغيل ذكي."}/>
           <div className="comparison" style={{"--compare":`${compare}%`} as React.CSSProperties}>
             <div className="before-panel"><div className="compare-label">{locale === "en" ? "BEFORE · MANUAL OPERATIONS" : "قبل · عمليات يدوية"}</div><div className="paper-stack"><div className="sheet s1"><b>Q4_REVISED_final.xlsx</b><span/><span/><span/><span/></div><div className="sheet s2"><b>MONTHLY REPORT</b><span/><span/><span/></div><div className="sticky">Missing invoice?<small>Ask Ahmed</small></div></div><div className="before-stats"><span>17 spreadsheets</span><span>6-day close</span><span>Unknown margin</span></div></div>
             <div className="after-panel"><div className="compare-label">{locale === "en" ? "AFTER · INTELLIGENT SYSTEM" : "بعد · نظام ذكي"}</div><div className="after-ui"><div className="after-head"><span>Unified performance</span><b>LIVE</b></div><strong>$8.42M</strong><small>Net operating revenue</small><div className="after-line">{[44,51,48,63,59,72,68,84,78,92].map((h,i)=><i key={i} style={{height:`${h}%`}}/>)}</div><div className="after-kpis"><span><b>+18.4%</b>Margin</span><span><b>2.1 hrs</b>Close</span><span><b>100%</b>Visible</span></div></div></div>
@@ -136,7 +172,7 @@ export function StudioShowroom() {
         </section>
 
         <section className="section services-section" id="solutions">
-          <SectionIntro number="04" kicker={locale === "en" ? "CAPABILITIES" : "القدرات"} title={locale === "en" ? <>One studio.<br/><em>An entire system.</em></> : <>استوديو واحد.<br/><em>نظام متكامل.</em></>} text={locale === "en" ? "Strategy, product thinking and engineering under one roof—designed to compound business value." : "استراتيجية وفكر منتج وهندسة تحت سقف واحد، مصممة لمضاعفة قيمة الأعمال."}/>
+          <SectionIntro number="05" kicker={locale === "en" ? "CAPABILITIES" : "القدرات"} title={locale === "en" ? <>One studio.<br/><em>An entire system.</em></> : <>استوديو واحد.<br/><em>نظام متكامل.</em></>} text={locale === "en" ? "Strategy, product thinking and engineering under one roof—designed to compound business value." : "استراتيجية وفكر منتج وهندسة تحت سقف واحد، مصممة لمضاعفة قيمة الأعمال."}/>
           <div className="service-grid">{services.map((service,i)=>{const Icon=iconMap[service.icon as keyof typeof iconMap]; return <motion.article whileHover={{y:-6}} key={i} className={`service-card ${service.size}`}><div className="service-icon"><Icon/></div><span>0{i+1}</span><h3>{t(service.title)}</h3><p>{t(service.text)}</p><a href="#contact" aria-label={`Learn about ${t(service.title)}`}><ArrowUpRight/></a>{service.size === "large" && <div className="mini-flow"><i/><b/><i/><b/><i/></div>}</motion.article>})}</div>
         </section>
 
@@ -146,7 +182,7 @@ export function StudioShowroom() {
 
         <section className="section case-section"><div className="case-feature"><div className="case-copy"><span className="eyebrow">{locale === "en" ? "FEATURED IMPACT STORY" : "قصة أثر مميزة"}</span><h2>{locale === "en" ? <>The month-end close<br/>that became <em>an hour.</em></> : <>إقفال نهاية الشهر<br/>أصبح <em>ساعة واحدة.</em></>}</h2><p>{locale === "en" ? "A multi-entity distribution group replaced fragile spreadsheets with a governed financial intelligence platform." : "استبدلت مجموعة توزيع متعددة الكيانات جداول البيانات الهشة بمنصة ذكاء مالي محكومة."}</p><a href="#contact" className="text-button">{locale === "en" ? "Read the transformation" : "اقرأ قصة التحول"}<Arrow size={18}/></a></div><div className="impact-metrics"><div><small>{locale === "en" ? "CLOSE CYCLE" : "دورة الإقفال"}</small><b>6 days <ArrowRight/> 1 hour</b></div><div><small>{locale === "en" ? "ANNUAL TIME SAVED" : "الوقت الموفر سنوياً"}</small><b>4,800 hrs</b></div><div><small>{locale === "en" ? "REPORTING ACCURACY" : "دقة التقارير"}</small><b>99.7%</b></div></div></div></section>
 
-        <section className="section process-section" id="process"><SectionIntro number="05" kicker={locale === "en" ? "HOW WE WORK" : "كيف نعمل"} title={locale === "en" ? <>Rigorous by design.<br/><em>Human in practice.</em></> : <>دقة في التصميم.<br/><em>بساطة في التطبيق.</em></>} text={locale === "en" ? "A transparent delivery system built to reduce risk, reveal value early and create lasting adoption." : "منهج تنفيذ شفاف يقلل المخاطر ويكشف القيمة مبكراً ويضمن تبنياً مستداماً."}/><div className="process-line">{process.map((step,i)=><div key={i}><span>0{i+1}</span><i/><b>{t(step)}</b></div>)}</div></section>
+        <section className="section process-section" id="process"><SectionIntro number="06" kicker={locale === "en" ? "HOW WE WORK" : "كيف نعمل"} title={locale === "en" ? <>Rigorous by design.<br/><em>Human in practice.</em></> : <>دقة في التصميم.<br/><em>بساطة في التطبيق.</em></>} text={locale === "en" ? "A transparent delivery system built to reduce risk, reveal value early and create lasting adoption." : "منهج تنفيذ شفاف يقلل المخاطر ويكشف القيمة مبكراً ويضمن تبنياً مستداماً."}/><div className="process-line">{process.map((step,i)=><div key={i}><span>0{i+1}</span><i/><b>{t(step)}</b></div>)}</div></section>
 
         <section className="section testimonial-section"><div className="testimonial-heading"><span className="eyebrow">{locale === "en" ? "TRUSTED TO TRANSFORM" : "ثقة تقود التحول"}</span><h2>{locale === "en" ? "What clarity feels like." : "هكذا يبدو الوضوح."}</h2></div><div className="testimonial-grid">{testimonials.map((item,i)=><blockquote key={i}><div className="quote-mark">“</div><p>{t(item.quote)}</p><footer><span>{t(item.name)}</span><small>{t(item.role)}</small></footer></blockquote>)}</div></section>
 
@@ -161,5 +197,5 @@ export function StudioShowroom() {
 }
 
 function SectionIntro({number,kicker,title,text}:{number:string;kicker:string;title:React.ReactNode;text:string}) {
-  return <div className="section-intro"><div className="section-index"><span>{number}</span><i/></div><div><span className="eyebrow">{kicker}</span><h2>{title}</h2></div><p>{text}</p></div>;
+  return <motion.div className="section-intro" initial={{opacity:0,y:38}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.25}} transition={{duration:.75,ease:[.22,1,.36,1]}}><motion.div className="section-index" initial={{opacity:0,x:-18}} whileInView={{opacity:1,x:0}} viewport={{once:true}} transition={{delay:.12,duration:.55}}><span>{number}</span><i/></motion.div><div><span className="eyebrow">{kicker}</span><h2>{title}</h2></div><motion.p initial={{opacity:0,y:16}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{delay:.18,duration:.55}}>{text}</motion.p></motion.div>;
 }
